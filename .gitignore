@@ -1,0 +1,18 @@
+/node_modules
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+/storage/*.key
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+
+# File besar yang gak perlu
+*.exe
+*.zip
+*.rar
+database/*.exe

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Arsip Keuangan - Admin</title>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; font-size: 10px; padding: 20px; }
+        .kop { text-align: center; border-bottom: 3px solid #1a56db; padding-bottom: 15px; margin-bottom: 20px; }
+        .kop h1 { font-size: 16px; color: #1a56db; }
+        .kop h2 { font-size: 13px; }
+        .kop p { font-size: 9px; }
+        .judul { text-align: center; margin: 15px 0; }
+        .judul h4 { font-size: 13px; text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ccc; padding: 5px; }
+        th { background-color: #1a56db; color: white; text-align: center; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .ringkasan td { padding: 8px; font-weight: bold; text-align: center; }
+        .bg-green { background-color: #dcfce7; }
+        .bg-red { background-color: #fee2e2; }
+        .bg-blue { background-color: #dbeafe; }
+        .footer { margin-top: 20px; text-align: center; font-size: 8px; border-top: 1px solid #ccc; padding-top: 10px; }
+        .ttd { margin-top: 30px; display: flex; justify-content: space-between; }
+        .ttd div { width: 30%; text-align: center; }
+        .garis { margin-top: 40px; border-top: 1px solid #000; width: 80%; margin-left: auto; margin-right: auto; }
+    </style>
+</head>
+<body>
+
+<div class="kop">
+    <h1>ANGKATAN MUDA GEREJA PROTESTAN MALUKU</h1>
+    <h2>RANTING TORSINA</h2>
+    <p>Jalan Raya Torsina No. 123, Kota Ambon, Maluku</p>
+</div>
+
+<div class="judul">
+    <h4>ARSIP KEUANGAN</h4>
+    <p>Periode: Seluruh Transaksi yang Telah Disetujui</p>
+    <p>Tanggal Cetak: {{ date('d/m/Y H:i:s') }}</p>
+</div>
+
+<table class="ringkasan" width="100%">
+    <tr><td class="bg-green">Total Pemasukan<br><strong>Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</strong></td>
+        <td class="bg-red">Total Pengeluaran<br><strong>Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</strong></td>
+        <td class="bg-blue">Saldo Kas<br><strong>Rp {{ number_format($saldo, 0, ',', '.') }}</strong></td>
+    </tr>
+</table>
+
+<table>
+    <thead><tr><th>No</th><th>Tanggal</th><th>Deskripsi</th><th>Kategori</th><th class="text-right">Jumlah</th><th>Tipe</th><th>Status</th></tr></thead>
+    <tbody>
+        @foreach($transactions as $index => $trx)
+        <tr>
+            <td class="text-center">{{ $index+1 }}</td>
+            <td>{{ $trx->transaction_date }}</td>
+            <td>{{ $trx->description }}</td>
+            <td>{{ $trx->category->name ?? '-' }}</td>
+            <td class="text-right">Rp {{ number_format($trx->amount,0,',','.') }}</td>
+            <td class="text-center">{{ $trx->type == 'pemasukan' ? 'Pemasukan' : 'Pengeluaran' }}</td>
+            <td class="text-center">{{ $trx->status }}</td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>
+
+<div class="ttd">
+    <div><p>Mengetahui,<br>Ketua</p><div class="garis"></div></div>
+    <div><p>Menyetujui,<br>Pembina</p><div class="garis"></div></div>
+    <div><p>Dicetak oleh,<br>Bendahara</p><div class="garis"></div><p>{{ Auth::user()->name }}</p></div>
+</div>
+
+<div class="footer"><p>Sistem Informasi Keuangan Kas AMGPM - {{ date('Y') }}</p></div>
+</body>
+</html>
